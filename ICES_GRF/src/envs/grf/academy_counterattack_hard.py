@@ -65,7 +65,11 @@ class Academy_Counterattack_Hard(MultiAgentEnv):
                 observation_preprocessing.SMM_HEIGHT,
             ),
         )
-        self.env.seed(self.seed)
+        try:
+            self.env.reset(seed=self.seed)
+        except TypeError:
+            if hasattr(self.env, "seed"):
+                self.env.seed(self.seed)
 
         obs_space_low = self.env.observation_space.low[0][: self.obs_dim]
         obs_space_high = self.env.observation_space.high[0][: self.obs_dim]
